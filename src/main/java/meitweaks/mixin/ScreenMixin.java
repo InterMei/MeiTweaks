@@ -82,7 +82,7 @@ public abstract class ScreenMixin extends Screen {
                 }
             ).bounds(this.width - 154, y, w, h)
         );
-        customButton.visible = SignEditor.autoSign;
+        customButton.setVisible(SignEditor.autoSign);
         this.addRenderableWidget(customButton);
         y += step;
 
@@ -97,7 +97,7 @@ public abstract class ScreenMixin extends Screen {
                 }
             ).bounds(this.width - 154, y, w, h)
         );
-        backButton.visible = SignEditor.autoSign;
+        backButton.setVisible(SignEditor.autoSign);
         this.addRenderableWidget(backButton);
         y += step;
 
@@ -105,7 +105,7 @@ public abstract class ScreenMixin extends Screen {
         lengthBox.setMaxLength(256);
         lengthBox.setValue(String.valueOf(SignEditor.signLength));
         lengthBox.setFocused(false);
-        lengthBox.visible = SignEditor.autoSign;
+        lengthBox.setVisible(SignEditor.autoSign);
         lengthBox.setResponder(value -> {
             try {
                 SignEditor.signLength = (int) Math.clamp(value.isEmpty() ? 1 : Integer.parseInt(value), 1, 256);
@@ -155,7 +155,7 @@ public abstract class ScreenMixin extends Screen {
         box.setHint(Component.literal(hint));
         box.setValue(value);
         box.setFocused(false);
-        box.visible = SignEditor.autoSign && SignEditor.CustomMode;
+        box.setVisible(SignEditor.autoSign && SignEditor.CustomMode);
         box.setResponder(onChange::accept);
         this.addRenderableWidget(box);
         return box;
@@ -164,24 +164,24 @@ public abstract class ScreenMixin extends Screen {
     @Unique
     private void updatevision() {
         if (!SignEditor.MAXMODE) {
-            if (customButton != null) customButton.visible = true;
-            if (backButton != null) backButton.visible = true;
-            if (lengthBox != null) lengthBox.visible = true;
-            if (customSign1 != null) customSign1.visible = false;
-            if (customSign2 != null) customSign2.visible = false;
-            if (customSign3 != null) customSign3.visible = false;
-            if (customSign4 != null) customSign4.visible = false;
+            if (customButton != null) customButton.setVisible(true);
+            if (backButton != null) backButton.setVisible(true);
+            if (lengthBox != null) lengthBox.setVisible(true);
+            if (customSign1 != null) customSign1.setVisible(false);
+            if (customSign2 != null) customSign2.setVisible(false);
+            if (customSign3 != null) customSign3.setVisible(false);
+            if (customSign4 != null) customSign4.setVisible(false);
             return;
         }
 
-        if (customButton != null) customButton.visible = SignEditor.autoSign;
-        if (backButton != null) backButton.visible = SignEditor.autoSign;
-        if (lengthBox != null) lengthBox.visible = SignEditor.autoSign;
+        if (customButton != null) customButton.setVisible(SignEditor.autoSign);
+        if (backButton != null) backButton.setVisible(SignEditor.autoSign);
+        if (lengthBox != null) lengthBox.setVisible(SignEditor.autoSign);
 
         boolean customVisible = SignEditor.autoSign && SignEditor.CustomMode;
-        if (customSign1 != null) customSign1.visible = customVisible;
-        if (customSign2 != null) customSign2.visible = customVisible;
-        if (customSign3 != null) customSign3.visible = customVisible;
-        if (customSign4 != null) customSign4.visible = customVisible;
+        if (customSign1 != null) customSign1.setVisible(customVisible);
+        if (customSign2 != null) customSign2.setVisible(customVisible);
+        if (customSign3 != null) customSign3.setVisible(customVisible);
+        if (customSign4 != null) customSign4.setVisible(customVisible);
     }
 }

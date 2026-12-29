@@ -15,7 +15,7 @@ public class SignInput {
 
     private static EditBox active(List<?> children) {
         for (Object child : children) {
-            if (child instanceof EditBox box && box.isFocused() && box.visible && isSign(box)) {
+            if (child instanceof EditBox box && box.isFocused() && box.isVisible() && isSign(box)) {
                 return box;
             }
         }

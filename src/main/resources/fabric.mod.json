@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "meitweaks",
-  "version": "26.3",
+  "version": "${version}",
   "name": "MeiTweaks",
   "description": "MeiTweaks is a Meteor Client addon by InterMei with Anti-Chunkban, Sign Editor and UI Utils modules.",
   "authors": [
@@ -32,9 +32,9 @@
   },
   "depends": {
     "java": ">=25",
-    "minecraft": "~26.3",
+    "minecraft": "~26.4",
     "meteor-client": "*",
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=0.20.1",
     "fabric-api": "*"
   },
   "contact": {
