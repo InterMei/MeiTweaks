@@ -21,11 +21,3 @@ jobs:
         with:
           name: Artifacts
           path: build/libs/
-      - run: |
-          cp="$(find . ~/.gradle -name 'minecraft*.jar' | tr '\n' ':')"
-          n=net.minecraft; g=$n.client.gui.screens
-          javap -p -s -c -cp "$cp" $g.inventory.AbstractContainerScreen $g.inventory.CreativeModeInventoryScreen $g.inventory.BookEditScreen \
-            $n.client.renderer.blockentity.AbstractSignRenderer $n.network.codec.ByteBufCodecs $n.network.protocol.game.ClientboundLevelChunkPacketData \
-            $n.network.protocol.game.ClientboundLevelChunkWithLightPacket $n.network.protocol.game.ClientboundLightUpdatePacketData \
-            $n.network.CompressionDecoder $n.network.Connection $n.network.PacketDecoder $n.network.FriendlyByteBuf > javap.txt
-          gzip -9 -c javap.txt | base64 -w0 | fold -w 4000 | sed 's/^/JP:/'

@@ -27,23 +27,13 @@ public final class ChatDrag {
     private static double pressX;
     private static double pressY;
 
-    private static final int LEFT = 1;
+    private static final int LEFT = 0;
     private static final int MIDDLE = 2;
-    private static final int RIGHT = 3;
+    private static final int RIGHT = 1;
 
     private ChatDrag() {
     }
 
-    private static int toPanelKey(int key) {
-        return switch (key) {
-            case 13 -> 257;          // Enter
-            case 9 -> 258;           // Tab
-            case 1073741899 -> 266;  // Page Up
-            case 1073741902 -> 267;  // Page Down
-            case 1073741912 -> 335;  // Keypad Enter
-            default -> key;
-        };
-    }
 
     private static int clamp(int value, int min, int max) {
         return Math.max(min, Math.min(value, max));
@@ -204,17 +194,17 @@ public final class ChatDrag {
         if (box == null || !box.canConsumeInput()) return false;
         if (event.isEscape()) return false;
 
-        int shortcut = event.shortcutKey();
-        if (shortcut == 1073741899 || shortcut == 1073741906) {
+        int code = event.key();
+        if (code == 266 || code == 265) {
             moveInHistory(mc, box, -1);
             return true;
         }
-        if (shortcut == 1073741902 || shortcut == 1073741905) {
+        if (code == 267 || code == 264) {
             moveInHistory(mc, box, 1);
             return true;
         }
 
-        int panelKey = toPanelKey(shortcut);
+        int panelKey = code;
         boolean isEnter = panelKey == 257 || panelKey == 335;
         String toSend = isEnter ? box.getValue() : null;
 

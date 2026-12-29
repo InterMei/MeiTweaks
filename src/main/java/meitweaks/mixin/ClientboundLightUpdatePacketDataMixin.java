@@ -1,6 +1,7 @@
 package meitweaks.mixin;
 
 import meitweaks.antichunkban.ChunkPacketState;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,9 +23,8 @@ public class ClientboundLightUpdatePacketDataMixin {
     @Shadow @Final @Mutable private List<byte[]> skyUpdates;
     @Shadow @Final @Mutable private List<byte[]> blockUpdates;
 
-    @Inject(method = "<init>(Ljava/util/BitSet;Ljava/util/BitSet;Ljava/util/BitSet;Ljava/util/BitSet;Ljava/util/List;Ljava/util/List;)V", at = @At("RETURN"))
-    private void sanitizeLightData(BitSet skyYMask, BitSet blockYMask, BitSet emptySkyYMask, BitSet emptyBlockYMask,
-                                   List<byte[]> skyUpdates, List<byte[]> blockUpdates, CallbackInfo ci) {
+    @Inject(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;II)V", at = @At("RETURN"))
+    private void sanitizeLightData(FriendlyByteBuf input, int x, int z, CallbackInfo ci) {
         if (!ChunkPacketState.consumeBadLightData()) return;
 
         this.skyYMask = new BitSet();
