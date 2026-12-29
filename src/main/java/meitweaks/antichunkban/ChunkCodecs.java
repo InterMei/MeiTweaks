@@ -1,7 +1,6 @@
 package meitweaks.antichunkban;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.IdMap;
 import net.minecraft.core.Registry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.VarInt;
@@ -45,7 +44,7 @@ public final class ChunkCodecs {
                     buf.setZero(buf.readerIndex(), buf.readableBytes());
                     id = 0;
                 }
-                IdMap<T> registry = buf.ids().idMapOrThrow(key);
+                Registry<T> registry = buf.registryAccess().lookupOrThrow(key);
                 try {
                     return registry.byIdOrThrow(id);
                 } catch (IllegalArgumentException e) {

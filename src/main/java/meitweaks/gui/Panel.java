@@ -73,7 +73,7 @@ public final class Panel {
         btn("Leave & Send Packets", x, y, w, h, Objects.requireNonNull(m)::leaveAndSend, adder);
         y += h + gap;
 
-        btn("Fabricate packet", x, y, w, h, () -> MeteorClient.mc.gui.setScreen(new FabricateScreen(GuiThemes.get())), adder);
+        btn("Fabricate packet", x, y, w, h, () -> MeteorClient.mc.setScreen(new FabricateScreen(GuiThemes.get())), adder);
         y += h + gap;
 
         btn("Copy GUI Title JSON", x, y, w, h, Objects.requireNonNull(m)::copyTitleJson, adder);

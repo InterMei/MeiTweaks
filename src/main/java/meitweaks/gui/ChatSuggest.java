@@ -1,15 +1,15 @@
 package meitweaks.gui;
 
+import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.suggestion.Suggestion;
-import com.mojang.brigadier.suggestion.Suggestions;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.commands.Commands;
 import meteordevelopment.meteorclient.systems.config.Config;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.commands.SuggestionBox;
+import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 
 import java.util.List;
 
@@ -32,30 +32,29 @@ public final class ChatSuggest {
         ClientPacketListener connection = mc.getConnection();
         String prefix = prefix();
 
-        SuggestionBox box;
+        CommandDispatcher<ClientSuggestionProvider> dispatcher;
         String command;
 
         if (!prefix.isEmpty() && value.startsWith(prefix)) {
-            box = Commands.SUGGESTION_BOX;
+            dispatcher = Commands.DISPATCHER;
             command = value.substring(prefix.length());
         } else if (connection != null && value.startsWith("/")) {
-            box = connection.commandSuggestions();
+            dispatcher = connection.getCommands();
             command = value.substring(1);
         } else {
             Panel.showSuggestions(value, List.of());
             return;
         }
 
-        if (connection == null || box == null) {
+        if (connection == null || dispatcher == null) {
             Panel.showSuggestions(value, List.of());
             return;
         }
 
         try {
-            var parsed = box.parse(command, connection.getSuggestionsProvider()).parseResults();
-            // completion only reads the parse tree, so any dispatcher instance works
-            Commands.DISPATCHER.getCompletionSuggestions((ParseResults) parsed, command.length())
-                .thenAccept(suggestions -> mc.execute(() -> Panel.showSuggestions(value, ((Suggestions) suggestions).getList())))
+            ParseResults<ClientSuggestionProvider> parsed = dispatcher.parse(command, connection.getSuggestionsProvider());
+            dispatcher.getCompletionSuggestions(parsed, command.length())
+                .thenAccept(suggestions -> mc.execute(() -> Panel.showSuggestions(value, suggestions.getList())))
                 .exceptionally(t -> null);
         } catch (Throwable t) {
             Panel.showSuggestions(value, List.of());

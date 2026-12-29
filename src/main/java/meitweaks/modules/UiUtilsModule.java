@@ -87,7 +87,7 @@ public class UiUtilsModule extends Module {
     }
 
     public void closeWithoutPacket() {
-        mc.gui.setScreen(null);
+        mc.setScreen(null);
         say("Closed GUI without packet");
     }
 
@@ -179,9 +179,9 @@ public class UiUtilsModule extends Module {
     }
 
     public void copyTitleJson() {
-        if (mc.gui.screen() == null) return;
+        if (mc.screen == null) return;
         JsonElement json = ComponentSerialization.CODEC
-            .encodeStart(JsonOps.INSTANCE, mc.gui.screen().getTitle())
+            .encodeStart(JsonOps.INSTANCE, mc.screen.getTitle())
             .result()
             .orElse(null);
         if (json == null) {
@@ -193,8 +193,8 @@ public class UiUtilsModule extends Module {
     }
 
     public void saveGui() {
-        if (mc.gui.screen() == null || mc.player == null) return;
-        savedScreen = mc.gui.screen();
+        if (mc.screen == null || mc.player == null) return;
+        savedScreen = mc.screen;
         savedMenu = mc.player.containerMenu;
         say("Saved GUI");
     }
@@ -204,7 +204,7 @@ public class UiUtilsModule extends Module {
             say("No saved GUI");
             return;
         }
-        mc.gui.setScreen(savedScreen);
+        mc.setScreen(savedScreen);
         mc.player.containerMenu = savedMenu;
         say("Loaded GUI");
     }

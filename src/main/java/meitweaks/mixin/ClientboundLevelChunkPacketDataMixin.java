@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
@@ -24,11 +25,11 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
-import java.util.Map;
 
 @Mixin(ClientboundLevelChunkPacketData.class)
 public class ClientboundLevelChunkPacketDataMixin {
@@ -42,17 +43,13 @@ public class ClientboundLevelChunkPacketDataMixin {
     private byte[] buffer;
 
     /** Vanilla caps the chunk section buffer at 2 MiB; raise it so oversized (but valid) chunks still decode. */
-    @ModifyArg(
-        method = "<clinit>",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/network/codec/ByteBufCodecs;byteArray(I)Lnet/minecraft/network/codec/StreamCodec;"),
-        index = 0
-    )
+    @ModifyConstant(method = "<init>(Lnet/minecraft/network/RegistryFriendlyByteBuf;II)V", constant = @Constant(intValue = 2097152))
     private static int increaseChunkDataLimit(int original) {
         return 16777216;
     }
 
-    @Inject(method = "<init>(Ljava/util/Map;[BLjava/util/List;)V", at = @At("RETURN"))
-    private void validateChunkBuffer(Map<?, ?> heightmaps, byte[] buffer, List<?> blockEntities, CallbackInfo ci) {
+    @Inject(method = "<init>(Lnet/minecraft/network/RegistryFriendlyByteBuf;II)V", at = @At("RETURN"))
+    private void validateChunkBuffer(RegistryFriendlyByteBuf input, int x, int z, CallbackInfo ci) {
         if (!trySectionParse()) {
             ChunkPacketState.markBadBlockEntityData();
             ChunkPacketState.markBadLightData();

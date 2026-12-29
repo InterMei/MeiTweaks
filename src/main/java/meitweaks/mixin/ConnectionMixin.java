@@ -14,7 +14,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
-import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -40,7 +39,8 @@ public class ConnectionMixin {
         if (!SignEditor.autoSign) return;
         if (SignEditor.mc.player == null) return;
 
-        if (packet instanceof ClientboundOpenSignEditorPacket(BlockPos pos, SignTextSlot slot)) {
+        if (packet instanceof ClientboundOpenSignEditorPacket open) {
+            BlockPos pos = open.getPos();
             ci.cancel();
 
             boolean front = editRearPos == null || !editRearPos.equals(pos);
@@ -49,7 +49,8 @@ public class ConnectionMixin {
                 pendingRearLines = null;
 
                 List<String> lines = createSignLines();
-                SignEditor.mc.player.connection.send(new ServerboundSignUpdatePacket(pos, lines, SignTextSlot.FRONT));
+                SignEditor.mc.player.connection.send(new ServerboundSignUpdatePacket(pos, true,
+                    lines.get(0), lines.get(1), lines.get(2), lines.get(3)));
 
                 if (SignEditor.BackMode) {
                     editRearPos = pos;
@@ -58,7 +59,8 @@ public class ConnectionMixin {
                 }
             } else {
                 List<String> lines = pendingRearLines != null ? pendingRearLines : createSignLines();
-                SignEditor.mc.player.connection.send(new ServerboundSignUpdatePacket(pos, lines, SignTextSlot.BACK));
+                SignEditor.mc.player.connection.send(new ServerboundSignUpdatePacket(pos, false,
+                    lines.get(0), lines.get(1), lines.get(2), lines.get(3)));
                 editRearPos = null;
                 pendingRearLines = null;
             }

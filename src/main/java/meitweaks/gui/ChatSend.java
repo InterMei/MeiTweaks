@@ -17,7 +17,7 @@ public final class ChatSend {
         if (connection == null) return;
 
         try {
-            MeteorClient.mc.gui.hud.getChat().addRecentChat(message);
+            MeteorClient.mc.gui.getChat().addRecentChat(message);
         } catch (Throwable ignored) {
         }
 
